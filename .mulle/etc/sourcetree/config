@@ -1,0 +1,1 @@
+MulleUICore;${MULLE_UI_CORE_NODETYPE:-tar};no-singlephase;1673865C-2257-47FE-B9E6-7F978537F426;${MULLE_UI_CORE_URL:-https://github.com/srcO/MulleUICore/archive/${MULLE_TAG}.tar.gz};${MULLE_UI_CORE_BRANCH};${MULLE_UI_CORE_TAG:-latest};;
