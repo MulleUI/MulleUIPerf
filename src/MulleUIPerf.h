@@ -29,10 +29,4 @@
 
 @property( assign, setter=setMemoryGraphEnabled:) BOOL   isMemoryGraphEnabled;
 
-- (void) windowWillBeginRender:(UIWindow *) window;
-
-- (void) windowWillEndRender:(UIWindow *) window;
-
-- (void) windowDidEndRender:(UIWindow *) window;
-
 @end

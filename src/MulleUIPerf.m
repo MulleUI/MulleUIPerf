@@ -25,6 +25,7 @@
 
 
 - (void) windowWillBeginRender:(UIWindow *) window
+                       context:(CGContext *) context
 {
    float            gpuTimes[3];
    CAAbsoluteTime   t;
@@ -51,13 +52,12 @@
 
 
 - (void) windowWillEndRender:(UIWindow *) window
+                     context:(CGContext *) context
 {
    int          y;
    NVGcontext  *vg;
-   CGContext   *context;
 
-   context = [window context];
-   vg = CGContextGetNVGContext( [window context]);
+   vg = CGContextGetNVGContext( context);
    [context fontWithNameCString:"sans"]; // load it
 
    // > display performance values for previous frame
