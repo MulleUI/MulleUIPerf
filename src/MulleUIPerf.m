@@ -58,7 +58,7 @@
    NVGcontext  *vg;
 
    vg = CGContextGetNVGContext( context);
-   [context fontWithNameCString:"sans"]; // load it
+   [context fontWithNameUTF8String:"sans"]; // load it
 
    // > display performance values for previous frame
    y = 5;
