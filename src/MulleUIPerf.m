@@ -23,14 +23,12 @@
 }
 
 
+- (void) setupTimers
+{                       
+   float                  gpuTimes[3];
+   mulle_absolutetime_t   t;
 
-- (void) windowWillBeginRender:(UIWindow *) window
-                       context:(CGContext *) context
-{
-   float            gpuTimes[3];
-   CAAbsoluteTime   t;
-
-   _renderStartTimestamp = CAAbsoluteTimeNow();
+   _renderStartTimestamp = mulle_absolutetime_now();
    if( _firstRenderStartTimestamp == 0.0)
       _firstRenderStartTimestamp = _renderStartTimestamp;
 
@@ -51,15 +49,14 @@
 }
 
 
-- (void) windowWillEndRender:(UIWindow *) window
-                     context:(CGContext *) context
+- (void) drawInNVGcontext:(CGContext *) context
 {
+   NVGcontext   *vg;
    int          y;
-   NVGcontext  *vg;
 
-   vg = CGContextGetNVGContext( context);
    [context fontWithNameUTF8String:"sans"]; // load it
 
+   vg = CGContextGetNVGContext( context);
    // > display performance values for previous frame
    y = 5;
    renderGraph( vg, 5,y, &_fps);
@@ -80,21 +77,45 @@
 }
 
 
-- (void) windowDidEndRender:(UIWindow *) window
+- (void) window:(UIWindow *) window
+ willBeginFrame:(struct CGFrameInfo *) info
+graphicsContext:(id <UIGraphicsContext>) context
 {
-   float            gpuTimes[3];
-   int              i;
-   int              n;
-   GLint            total;
-   GLint            unused;
-   CAAbsoluteTime   now;
+   [self setupTimers];
+}
+
+- (void)  window:(UIWindow *) window
+   willDrawFrame:(struct CGFrameInfo *) info
+ graphicsContext:(id <UIGraphicsContext>) context
+{
+}
+
+
+- (void) window:(UIWindow *) window
+   didDrawFrame:(struct CGFrameInfo *) info
+graphicsContext:(id <UIGraphicsContext>) context
+{
+   [self drawInNVGcontext:(CGContext *) context];
+}
+
+
+- (void) window:(UIWindow *) window
+    didEndFrame:(struct CGFrameInfo *) info
+graphicsContext:(id <UIGraphicsContext>) context
+{
+   float                  gpuTimes[3];
+   int                    i;
+   int                    n;
+   GLint                  total;
+   GLint                  unused;
+   mulle_absolutetime_t   now;
 
    // > get performance values for current frame
    updateGraph( &_fps, _dt);
 
-   now = CAAbsoluteTimeNow();
+   now = mulle_absolutetime_now();
    _cpuTime = now - _prevt;
-   updateGraph(&_cpuGraph, _cpuTime);
+   updateGraph( &_cpuGraph, _cpuTime);
 
 #ifdef HAVE_MEM_GRAPH
    if( _isMemoryGraphEnabled)
@@ -111,6 +132,7 @@
    n = stopGPUTimer(&_gpuTimer, gpuTimes, 3);
    for (i = 0; i < n; i++)
       updateGraph(&_gpuGraph, gpuTimes[i]);
+
 }
 
 @end

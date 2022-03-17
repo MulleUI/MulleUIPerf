@@ -3,7 +3,7 @@
 #### 📈 Performance Graph for MulleUICore
 
 This is a wrapper of **nanoperf** in a convenient Objective-C class. You
-instatiate it and make it the -renderDelegate of the UIWindow of your choice.
+instatiate it and make it the -frameDelegate of the UIWindow of your choice.
 
 
 ## Add

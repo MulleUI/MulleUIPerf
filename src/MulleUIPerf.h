@@ -11,7 +11,7 @@
 @class CGContext;
 
 
-@interface MulleUIPerf : NSObject <UIWindowRenderDelegate>
+@interface MulleUIPerf : NSObject <UIWindowFrameDelegate>
 {
    // perf measurements
    double             _dt;
@@ -22,8 +22,8 @@
    struct PerfGraph   _gpuGraph;
    struct PerfGraph   _memGraph;
    struct GPUtimer    _gpuTimer;
-   CAAbsoluteTime     _renderStartTimestamp;
-   CAAbsoluteTime     _firstRenderStartTimestamp;
+   mulle_absolutetime_t     _renderStartTimestamp;
+   mulle_absolutetime_t     _firstRenderStartTimestamp;
 }
 
 
