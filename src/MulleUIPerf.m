@@ -6,7 +6,16 @@
 #import "import-private.h"
 
 
-// #define HAVE_MEM_GRAPH
+#define HAVE_MEM_GRAPH
+
+// https://github.com/nigels-com/glew/blob/master/auto/core/gl/GL_NVX_gpu_memory_info
+#ifdef HAVE_MEM_GRAPH
+# ifndef GL_GPU_MEM_INFO_TOTAL_AVAILABLE_MEM_NVX
+#  define GL_GPU_MEM_INFO_TOTAL_AVAILABLE_MEM_NVX 0x9048
+#  define GL_GPU_MEM_INFO_CURRENT_AVAILABLE_MEM_NVX 0x9049
+# endif 
+#endif
+
 
 @implementation MulleUIPerf
 
@@ -17,6 +26,7 @@
    initGraph( &_gpuGraph, GRAPH_RENDER_MS, "GPU Time");
 #ifdef HAVE_MEM_GRAPH
    initGraph( &_memGraph, GRAPH_RENDER_PERCENT, "GPU Memory");
+   _isMemoryGraphEnabled = YES;
 #endif
    _cpuTime = -1.0;
    return( self);
