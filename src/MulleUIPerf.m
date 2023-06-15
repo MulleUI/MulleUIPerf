@@ -35,7 +35,6 @@
 
 - (void) setupTimers
 {                       
-   float                  gpuTimes[3];
    mulle_absolutetime_t   t;
 
    _renderStartTimestamp = mulle_absolutetime_now();

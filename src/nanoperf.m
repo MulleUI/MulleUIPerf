@@ -15,6 +15,14 @@
 #include <iconv.h>
 #endif
 
+
+// possible redefinitions: I should get these from glfw3 but I don't ?
+#ifndef NO_GL_QUERY_PROTOTYPES
+void  glBeginQuery( GLenum target, GLuint id);
+void  glEndQuery( GLenum target);
+void  glGetQueryObjectiv( GLuint id, GLenum pname, GLint * params);
+#endif
+
 // timer query support
 //#ifndef GL_ARB_timer_query
 //#define GL_TIME_ELAPSED                   0x88BF
