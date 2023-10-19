@@ -158,37 +158,41 @@ void renderGraph(NVGcontext* vg, float x, float y, PerfGraph* fps)
 	nvgFill(vg);
 
 	nvgFontFace(vg, "sans");
+   nvgTextBackgroundColor(vg, nvgRGBA(255,192,0,128));
 
 	if (fps->name[0] != '\0') {
 		nvgFontSize(vg, 14.0f);
 		nvgTextAlign(vg, NVG_ALIGN_LEFT|NVG_ALIGN_TOP);
-		nvgTextColor(vg, nvgRGBA(240,240,240,192), nvgRGBA(255,192,0,128));
 		nvgText(vg, x+3,y+1, fps->name, NULL);
 	}
 
 	if (fps->style == GRAPH_RENDER_FPS) {
 		nvgFontSize(vg, 18.0f);
 		nvgTextAlign(vg,NVG_ALIGN_RIGHT|NVG_ALIGN_TOP);
-		nvgTextColor(vg, nvgRGBA(240,240,240,255), nvgRGBA(255,192,0,128));
+		nvgTextColor(vg, nvgRGB(240,240,240));
+
 		sprintf(str, "%.2f FPS", 1.0f / avg);
 		nvgText(vg, x+w-3,y+1, str, NULL);
 
 		nvgFontSize(vg, 15.0f);
 		nvgTextAlign(vg,NVG_ALIGN_RIGHT|NVG_ALIGN_BOTTOM);
-		nvgTextColor(vg, nvgRGBA(240,240,240,160), nvgRGBA(255,192,0,128));
+		nvgTextColor(vg, nvgRGB(240,240,240));
+
 		sprintf(str, "%.2f ms", avg * 1000.0f);
 		nvgText(vg, x+w-3,y+h-1, str, NULL);
 	}
 	else if (fps->style == GRAPH_RENDER_PERCENT) {
 		nvgFontSize(vg, 18.0f);
 		nvgTextAlign(vg,NVG_ALIGN_RIGHT|NVG_ALIGN_TOP);
-		nvgTextColor(vg, nvgRGBA(240,240,240,255), nvgRGBA(255,192,0,128));
+		nvgTextColor(vg, nvgRGB(240,240,240));
+
 		sprintf(str, "%.1f %%", avg * 1.0f);
 		nvgText(vg, x+w-3,y+1, str, NULL);
 	} else {
 		nvgFontSize(vg, 18.0f);
 		nvgTextAlign(vg,NVG_ALIGN_RIGHT|NVG_ALIGN_TOP);
-		nvgTextColor(vg, nvgRGBA(240,240,240,255), nvgRGBA(255,192,0,128));
+		nvgTextColor(vg, nvgRGB(240,240,240));
+
 		sprintf(str, "%.2f ms", avg * 1000.0f);
 		nvgText(vg, x+w-3,y+1, str, NULL);
 	}

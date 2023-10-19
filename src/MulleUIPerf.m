@@ -58,7 +58,7 @@
 }
 
 
-- (void) drawInNVGcontext:(CGContext *) context
+- (BOOL) drawInContext:(CGContext *) context
 {
    NVGcontext   *vg;
    int          y;
@@ -68,7 +68,7 @@
    vg = CGContextGetNVGContext( context);
    // > display performance values for previous frame
    y = 5;
-   renderGraph( vg, 5,y, &_fps);
+   renderGraph( vg, 5, y, &_fps);
    y += 35 + 2;
    renderGraph( vg, 5, y, &_cpuGraph);
    if( _gpuTimer.supported)
@@ -83,6 +83,7 @@
       renderGraph( vg, 5, y, &_memGraph);
    }
 #endif
+   return( YES);
 }
 
 
@@ -104,7 +105,7 @@ graphicsContext:(id <UIGraphicsContext>) context
    didDrawFrame:(struct CGFrameInfo *) info
 graphicsContext:(id <UIGraphicsContext>) context
 {
-   [self drawInNVGcontext:(CGContext *) context];
+   [self drawInContext:(CGContext *) context];
 }
 
 
