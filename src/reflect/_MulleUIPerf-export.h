@@ -9,8 +9,8 @@
  *
  *      mulle-sde environment set MULLE_MATCH_TO_C_RUN DISABLE
  */
-#ifndef mulle_ui_perf_export_h__
-#define mulle_ui_perf_export_h__
+#ifndef _mulle_ui_perf__export_h__
+#define _mulle_ui_perf__export_h__
 
 
 #import "MulleObjCLoader+MulleUIPerf.h"

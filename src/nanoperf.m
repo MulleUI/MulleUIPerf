@@ -1,13 +1,10 @@
 #include "nanoperf.h"
 
+#include "include-private.h"
+
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
-#ifdef NANOVG_GLEW
-#  include <GL/glew.h>
-#endif
-#include <GLFW/glfw3.h>
-#include "include-private.h"
 
 #ifdef _MSC_VER
 #define snprintf _snprintf
@@ -52,18 +49,22 @@ void startGPUTimer(GPUtimer* timer)
 {
 	if (!timer->supported)
 		return;
+#ifdef GL_TIME_ELAPSED
 	glBeginQuery(GL_TIME_ELAPSED, timer->queries[timer->cur % GPU_QUERY_COUNT] );
 	timer->cur++;
+#endif
 }
 
 int stopGPUTimer(GPUtimer* timer, float* times, int maxTimes)
 {
 	NVG_NOTUSED(times);
 	NVG_NOTUSED(maxTimes);
-	GLint available = 1;
 	int n = 0;
 	if (!timer->supported)
 		return 0;
+
+#ifdef GL_TIME_ELAPSED
+   GLint available = 1;
 
 	glEndQuery(GL_TIME_ELAPSED);
 	while (available && timer->ret <= timer->cur) {
@@ -79,6 +80,7 @@ int stopGPUTimer(GPUtimer* timer, float* times, int maxTimes)
 			}*/
 		}
 	}
+#endif
 	return n;
 }
 

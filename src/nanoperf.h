@@ -1,7 +1,7 @@
 #ifndef NANOPERF_H
 #define NANOPERF_H
 
-#include <MulleCG/nanovg.h>
+#include <MulleCG/include.h>
 
 #ifdef __cplusplus
 extern "C" {

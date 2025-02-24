@@ -14,9 +14,9 @@
 @interface MulleUIPerf : NSObject <UIWindowFrameDelegate>
 {
    // perf measurements
-   double                 _dt;
-   double                 _prevt;
-   double                 _cpuTime;
+   mulle_relativetime_t   _dt;
+   mulle_relativetime_t   _prevt;
+   mulle_relativetime_t   _cpuTime;
    struct PerfGraph       _fps;
    struct PerfGraph       _cpuGraph;
    struct PerfGraph       _gpuGraph;

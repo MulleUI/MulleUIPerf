@@ -6,7 +6,15 @@
 #import "import-private.h"
 
 
-#define HAVE_MEM_GRAPH
+
+#if defined(GL_VERSION_3_3) || defined(GL_ARB_timer_query)
+    // OpenGL 3.3+ or with ARB_timer_query extension
+    #define HAVE_MEM_GRAPH
+#elif defined(GL_ES_VERSION_3_0)
+    // OpenGL ES 3.0+
+    #define HAVE_MEM_GRAPH
+#endif
+
 
 // https://github.com/nigels-com/glew/blob/master/auto/core/gl/GL_NVX_gpu_memory_info
 #ifdef HAVE_MEM_GRAPH
@@ -142,7 +150,6 @@ graphicsContext:(id <UIGraphicsContext>) context
    n = stopGPUTimer(&_gpuTimer, gpuTimes, 3);
    for (i = 0; i < n; i++)
       updateGraph(&_gpuGraph, gpuTimes[i]);
-
 }
 
 @end
