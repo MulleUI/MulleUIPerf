@@ -7,6 +7,9 @@
 
 #import "nanoperf.h"
 
+// just to query if we are there
+#define MULLE_UI_PERF
+
 
 @class CGContext;
 
