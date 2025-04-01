@@ -113,7 +113,7 @@ graphicsContext:(id <UIGraphicsContext>) context
    didDrawFrame:(struct CGFrameInfo *) info
 graphicsContext:(id <UIGraphicsContext>) context
 {
-   [self drawInContext:(CGContext *) context];
+   [self drawInContext:MULLE_OBJC_CLASS_CAST( CGContext, context)];
 }
 
 
@@ -124,9 +124,11 @@ graphicsContext:(id <UIGraphicsContext>) context
    float                  gpuTimes[3];
    int                    i;
    int                    n;
+   mulle_absolutetime_t   now;
+#ifdef HAVE_MEM_GRAPH
    GLint                  total;
    GLint                  unused;
-   mulle_absolutetime_t   now;
+#endif
 
    // > get performance values for current frame
    updateGraph( &_fps, _dt);
