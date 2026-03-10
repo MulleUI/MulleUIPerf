@@ -13,7 +13,7 @@
 #define _mulle_ui_perf__export_h__
 
 
-#import "MulleObjCLoader+MulleUIPerf.h"
+#import "MulleObjCDeps+MulleUIPerf.h"
 
 
 #endif

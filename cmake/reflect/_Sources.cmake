@@ -19,5 +19,5 @@ src/nanoperf.m
 # contents selected with patternfile ??-source--stage2-sources
 #
 set( STAGE2_SOURCES
-src/MulleObjCLoader+MulleUIPerf.m
+src/MulleObjCDeps+MulleUIPerf.m
 )
