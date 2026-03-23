@@ -31,6 +31,21 @@
 
 
 /* You can add some more include statements here */
-#include <MulleCG/nanovg.h>
+#include <MulleCG/MulleCG.h>
+
+#ifndef MULLE_UIPERF_NO_OPENGL
+# include <MulleCGNanoVG/_MulleCGBackend.h>
+# ifdef MULLE_CG_BACKEND_OPENGL
+#  ifdef __APPLE__
+#   include <OpenGL/gl.h>
+#  elif MULLE_CG_GLVERSION == MULLE_CG_GLES2
+#   include <GLES2/gl2.h>
+#  elif MULLE_CG_GLVERSION == MULLE_CG_GLES3 || MULLE_CG_GLVERSION == MULLE_CG_GLES3_2
+#   include <GLES3/gl3.h>
+#  else
+#   include <GL/gl.h>
+#  endif
+# endif
+#endif
 
 #endif

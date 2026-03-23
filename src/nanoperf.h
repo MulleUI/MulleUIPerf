@@ -22,9 +22,11 @@ struct PerfGraph {
 };
 typedef struct PerfGraph PerfGraph;
 
+@class CGContext;
+
 void initGraph(PerfGraph* fps, int style, const char* name);
 void updateGraph(PerfGraph* fps, float frameTime);
-void renderGraph(NVGcontext* vg, float x, float y, PerfGraph* fps);
+void renderGraph(CGContext *context, float x, float y, PerfGraph* fps);
 float getGraphAverage(PerfGraph* fps);
 
 #define GPU_QUERY_COUNT 5

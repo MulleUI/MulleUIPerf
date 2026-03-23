@@ -68,27 +68,25 @@
 
 - (BOOL) drawInContext:(CGContext *) context
 {
-   NVGcontext   *vg;
    int          y;
 
    [context fontWithNameUTF8String:"sans"]; // load it
 
-   vg = CGContextGetNVGContext( context);
    // > display performance values for previous frame
    y = 5;
-   renderGraph( vg, 5, y, &_fps);
+   renderGraph( context, 5, y, &_fps);
    y += 35 + 2;
-   renderGraph( vg, 5, y, &_cpuGraph);
+   renderGraph( context, 5, y, &_cpuGraph);
    if( _gpuTimer.supported)
    {
       y += 35 + 2;
-      renderGraph( vg, 5, y, &_gpuGraph);
+      renderGraph( context, 5, y, &_gpuGraph);
    }
 #ifdef HAVE_MEM_GRAPH
    if( _isMemoryGraphEnabled)
    {
       y += 35 + 2;
-      renderGraph( vg, 5, y, &_memGraph);
+      renderGraph( context, 5, y, &_memGraph);
    }
 #endif
    return( YES);

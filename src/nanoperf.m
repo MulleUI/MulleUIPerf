@@ -13,36 +13,17 @@
 #endif
 
 
-// possible redefinitions: I should get these from glfw3 but I don't ?
+#if !defined( MULLE_UIPERF_NO_OPENGL) && defined( MULLE_CG_BACKEND_OPENGL)
+
 #ifndef NO_GL_QUERY_PROTOTYPES
 void  glBeginQuery( GLenum target, GLuint id);
 void  glEndQuery( GLenum target);
 void  glGetQueryObjectiv( GLuint id, GLenum pname, GLint * params);
 #endif
 
-// timer query support
-//#ifndef GL_ARB_timer_query
-//#define GL_TIME_ELAPSED                   0x88BF
-//typedef void (APIENTRY *pfnGLGETQUERYOBJECTUI64V)(GLuint id, GLenum pname, GLuint64* params);
-//pfnGLGETQUERYOBJECTUI64V glGetQueryObjectui64v = 0;
-//#endif
-
 void initGPUTimer(GPUtimer* timer)
 {
 	memset(timer, 0, sizeof(*timer));
-
-/*	timer->supported = glfwExtensionSupported("GL_ARB_timer_query");
-	if (timer->supported) {
-#ifndef GL_ARB_timer_query
-		glGetQueryObjectui64v = (pfnGLGETQUERYOBJECTUI64V)glfwGetProcAddress("glGetQueryObjectui64v");
-		printf("glGetQueryObjectui64v=%p\n", glGetQueryObjectui64v);
-		if (!glGetQueryObjectui64v) {
-			timer->supported = GL_FALSE;
-			return;
-		}
-#endif
-		glGenQueries(GPU_QUERY_COUNT, timer->queries);
-	}*/
 }
 
 void startGPUTimer(GPUtimer* timer)
@@ -57,8 +38,6 @@ void startGPUTimer(GPUtimer* timer)
 
 int stopGPUTimer(GPUtimer* timer, float* times, int maxTimes)
 {
-	NVG_NOTUSED(times);
-	NVG_NOTUSED(maxTimes);
 	int n = 0;
 	if (!timer->supported)
 		return 0;
@@ -68,21 +47,28 @@ int stopGPUTimer(GPUtimer* timer, float* times, int maxTimes)
 
 	glEndQuery(GL_TIME_ELAPSED);
 	while (available && timer->ret <= timer->cur) {
-		// check for results if there are any
 		glGetQueryObjectiv(timer->queries[timer->ret % GPU_QUERY_COUNT], GL_QUERY_RESULT_AVAILABLE, &available);
 		if (available) {
-/*			GLuint64 timeElapsed = 0;
-			glGetQueryObjectui64v(timer->queries[timer->ret % GPU_QUERY_COUNT], GL_QUERY_RESULT, &timeElapsed);
-			timer->ret++;
-			if (n < maxTimes) {
-				times[n] = (float)((double)timeElapsed * 1e-9);
-				n++;
-			}*/
 		}
 	}
+#else
+	(void) times;
+	(void) maxTimes;
 #endif
 	return n;
 }
+
+#else  /* no OpenGL */
+
+void initGPUTimer(GPUtimer* timer)  { memset(timer, 0, sizeof(*timer)); }
+void startGPUTimer(GPUtimer* timer) { (void) timer; }
+int  stopGPUTimer(GPUtimer* timer, float* times, int maxTimes)
+{
+	(void) timer; (void) times; (void) maxTimes;
+	return 0;
+}
+
+#endif /* MULLE_UIPERF_NO_OPENGL / MULLE_CG_BACKEND_OPENGL */
 
 
 void initGraph(PerfGraph* fps, int style, const char* name)
@@ -109,7 +95,7 @@ float getGraphAverage(PerfGraph* fps)
 	return avg / (float)GRAPH_HISTORY_COUNT;
 }
 
-void renderGraph(NVGcontext* vg, float x, float y, PerfGraph* fps)
+void renderGraph(CGContext *context, float x, float y, PerfGraph* fps)
 {
 	int i;
 	float avg, w, h;
@@ -120,13 +106,13 @@ void renderGraph(NVGcontext* vg, float x, float y, PerfGraph* fps)
 	w = 200;
 	h = 35;
 
-	nvgBeginPath(vg);
-	nvgRect(vg, x,y, w,h);
-	nvgFillColor(vg, nvgRGBA(0,0,0,128));
-	nvgFill(vg);
+	CGContextBeginPath(context);
+	CGContextRect(context, CGRectMake(x, y, w, h));
+	CGContextFillColor(context, CGColorMakeWithRGBABytes(0,0,0,128));
+	CGContextFill(context);
 
-	nvgBeginPath(vg);
-	nvgMoveTo(vg, x, y+h);
+	CGContextBeginPath(context);
+	CGContextMoveTo(context, CGPointMake(x, y+h));
 	if (fps->style == GRAPH_RENDER_FPS) {
 		for (i = 0; i < GRAPH_HISTORY_COUNT; i++) {
 			float v = 1.0f / (0.00001f + fps->values[(fps->head+i) % GRAPH_HISTORY_COUNT]);
@@ -134,7 +120,7 @@ void renderGraph(NVGcontext* vg, float x, float y, PerfGraph* fps)
 			if (v > 80.0f) v = 80.0f;
 			vx = x + ((float)i/(GRAPH_HISTORY_COUNT-1)) * w;
 			vy = y + h - ((v / 80.0f) * h);
-			nvgLineTo(vg, vx, vy);
+			CGContextLineTo(context, CGPointMake(vx, vy));
 		}
 	} else if (fps->style == GRAPH_RENDER_PERCENT) {
 		for (i = 0; i < GRAPH_HISTORY_COUNT; i++) {
@@ -143,7 +129,7 @@ void renderGraph(NVGcontext* vg, float x, float y, PerfGraph* fps)
 			if (v > 100.0f) v = 100.0f;
 			vx = x + ((float)i/(GRAPH_HISTORY_COUNT-1)) * w;
 			vy = y + h - ((v / 100.0f) * h);
-			nvgLineTo(vg, vx, vy);
+			CGContextLineTo(context, CGPointMake(vx, vy));
 		}
 	} else {
 		for (i = 0; i < GRAPH_HISTORY_COUNT; i++) {
@@ -152,50 +138,55 @@ void renderGraph(NVGcontext* vg, float x, float y, PerfGraph* fps)
 			if (v > 20.0f) v = 20.0f;
 			vx = x + ((float)i/(GRAPH_HISTORY_COUNT-1)) * w;
 			vy = y + h - ((v / 20.0f) * h);
-			nvgLineTo(vg, vx, vy);
+			CGContextLineTo(context, CGPointMake(vx, vy));
 		}
 	}
-	nvgLineTo(vg, x+w, y+h);
-	nvgFillColor(vg, nvgRGBA(255,192,0,128));
-	nvgFill(vg);
+	CGContextLineTo(context, CGPointMake(x+w, y+h));
+	CGContextFillColor(context, CGColorMakeWithRGBABytes(255,192,0,128));
+	CGContextFill(context);
 
-	nvgFontFace(vg, "sans");
-   nvgTextBackgroundColor(vg, nvgRGBA(255,192,0,128));
+	{
+		CGFontID   fontID;
+
+		fontID = CGContextFindFont(context, "sans");
+		CGContextFontFaceId(context, fontID);
+	}
+	CGContextTextBackgroundColor(context, CGColorMakeWithRGBABytes(255,192,0,128));
 
 	if (fps->name[0] != '\0') {
-		nvgFontSize(vg, 14.0f);
-		nvgTextAlign(vg, NVG_ALIGN_LEFT|NVG_ALIGN_TOP);
-		nvgText(vg, x+3,y+1, fps->name, NULL);
+		CGContextFontSize(context, 14.0f);
+		CGContextCombinedTextAlignment(context, CGTextAlignLeft|CGTextAlignTop);
+		CGContextText(context, CGPointMake(x+3, y+1), fps->name, strlen(fps->name));
 	}
 
 	if (fps->style == GRAPH_RENDER_FPS) {
-		nvgFontSize(vg, 18.0f);
-		nvgTextAlign(vg,NVG_ALIGN_RIGHT|NVG_ALIGN_TOP);
-		nvgTextColor(vg, nvgRGB(240,240,240));
+		CGContextFontSize(context, 18.0f);
+		CGContextCombinedTextAlignment(context, CGTextAlignRight|CGTextAlignTop);
+		CGContextTextColor(context, CGColorMakeWithRGBBytes(240,240,240));
 
 		sprintf(str, "%.2f FPS", 1.0f / avg);
-		nvgText(vg, x+w-3,y+1, str, NULL);
+		CGContextText(context, CGPointMake(x+w-3, y+1), str, strlen(str));
 
-		nvgFontSize(vg, 15.0f);
-		nvgTextAlign(vg,NVG_ALIGN_RIGHT|NVG_ALIGN_BOTTOM);
-		nvgTextColor(vg, nvgRGB(240,240,240));
+		CGContextFontSize(context, 15.0f);
+		CGContextCombinedTextAlignment(context, CGTextAlignRight|CGTextAlignBottom);
+		CGContextTextColor(context, CGColorMakeWithRGBBytes(240,240,240));
 
 		sprintf(str, "%.2f ms", avg * 1000.0f);
-		nvgText(vg, x+w-3,y+h-1, str, NULL);
+		CGContextText(context, CGPointMake(x+w-3, y+h-1), str, strlen(str));
 	}
 	else if (fps->style == GRAPH_RENDER_PERCENT) {
-		nvgFontSize(vg, 18.0f);
-		nvgTextAlign(vg,NVG_ALIGN_RIGHT|NVG_ALIGN_TOP);
-		nvgTextColor(vg, nvgRGB(240,240,240));
+		CGContextFontSize(context, 18.0f);
+		CGContextCombinedTextAlignment(context, CGTextAlignRight|CGTextAlignTop);
+		CGContextTextColor(context, CGColorMakeWithRGBBytes(240,240,240));
 
 		sprintf(str, "%.1f %%", avg * 1.0f);
-		nvgText(vg, x+w-3,y+1, str, NULL);
+		CGContextText(context, CGPointMake(x+w-3, y+1), str, strlen(str));
 	} else {
-		nvgFontSize(vg, 18.0f);
-		nvgTextAlign(vg,NVG_ALIGN_RIGHT|NVG_ALIGN_TOP);
-		nvgTextColor(vg, nvgRGB(240,240,240));
+		CGContextFontSize(context, 18.0f);
+		CGContextCombinedTextAlignment(context, CGTextAlignRight|CGTextAlignTop);
+		CGContextTextColor(context, CGColorMakeWithRGBBytes(240,240,240));
 
 		sprintf(str, "%.2f ms", avg * 1000.0f);
-		nvgText(vg, x+w-3,y+1, str, NULL);
+		CGContextText(context, CGPointMake(x+w-3, y+1), str, strlen(str));
 	}
 }

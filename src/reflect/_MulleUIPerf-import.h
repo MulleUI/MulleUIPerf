@@ -12,19 +12,34 @@
  */
 
 // To remove the following dependency (headers and library) completely:
-//   `mulle-sde dependency remove MulleUI`
-// (Use 08773FF8-D4DC-4A3B-BE3E-73327A6DFC0D instead of MulleUI, if there are duplicate entries)
+//   `mulle-sde dependency remove MulleUIWidgetsBase`
+// (Use 6AD33885-1CCB-4D6F-9DAD-8B106D05970D instead of MulleUIWidgetsBase, if there are duplicate entries)
 //
 // You can tweak the following #import with these commands:
-//    remove #import      : `mulle-sde dependency mark MulleUI no-header`
-//    rename              : `mulle-sde dependency|library set MulleUI include whatever.h`
-//    reorder             : `mulle-sde dependency move MulleUI <up|down>`
-//    toggle objc         : `mulle-sde dependency mark MulleUI [no-]import`
-//    toggle public       : `mulle-sde dependency mark MulleUI [no-]public`
-//    toggle optional     : `mulle-sde dependency mark MulleUI [no-]require`
-//    remove for platform : `mulle-sde dependency mark MulleUI no-platform-<uname>`
+//    remove #import      : `mulle-sde dependency mark MulleUIWidgetsBase no-header`
+//    rename              : `mulle-sde dependency|library set MulleUIWidgetsBase include whatever.h`
+//    reorder             : `mulle-sde dependency move MulleUIWidgetsBase <up|down>`
+//    toggle objc         : `mulle-sde dependency mark MulleUIWidgetsBase [no-]import`
+//    toggle public       : `mulle-sde dependency mark MulleUIWidgetsBase [no-]public`
+//    toggle optional     : `mulle-sde dependency mark MulleUIWidgetsBase [no-]require`
+//    remove for platform : `mulle-sde dependency mark MulleUIWidgetsBase no-platform-<uname>`
 //        (use `mulle-sourcetree-to-c --unames` to list known values)
-#import <MulleUI/MulleUI.h>   // MulleUI
+#import <MulleUIWidgetsBase/MulleUIWidgetsBase.h>   // MulleUIWidgetsBase
+
+// To remove the following dependency (headers and library) completely:
+//   `mulle-sde dependency remove MulleCGNanoVG`
+// (Use 3BD82EE0-9EC4-4EC7-A4DD-80A5AE1776A7 instead of MulleCGNanoVG, if there are duplicate entries)
+//
+// You can tweak the following #import with these commands:
+//    remove #import      : `mulle-sde dependency mark MulleCGNanoVG no-header`
+//    rename              : `mulle-sde dependency|library set MulleCGNanoVG include whatever.h`
+//    reorder             : `mulle-sde dependency move MulleCGNanoVG <up|down>`
+//    toggle objc         : `mulle-sde dependency mark MulleCGNanoVG [no-]import`
+//    toggle public       : `mulle-sde dependency mark MulleCGNanoVG [no-]public`
+//    toggle optional     : `mulle-sde dependency mark MulleCGNanoVG [no-]require`
+//    remove for platform : `mulle-sde dependency mark MulleCGNanoVG no-platform-<uname>`
+//        (use `mulle-sourcetree-to-c --unames` to list known values)
+#import <MulleCGNanoVG/MulleCGNanoVG.h>   // MulleCGNanoVG
 
 #ifdef __has_include
 # if __has_include( "_MulleUIPerf-include.h")
