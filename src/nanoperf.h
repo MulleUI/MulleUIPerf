@@ -1,7 +1,7 @@
 #ifndef NANOPERF_H
 #define NANOPERF_H
 
-#include <MulleCG/include.h>
+#import "import.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -24,9 +24,16 @@ typedef struct PerfGraph PerfGraph;
 
 @class CGContext;
 
+MULLE_UI_PERF_GLOBAL
 void initGraph(PerfGraph* fps, int style, const char* name);
+
+MULLE_UI_PERF_GLOBAL
 void updateGraph(PerfGraph* fps, float frameTime);
+
+MULLE_UI_PERF_GLOBAL
 void renderGraph(CGContext *context, float x, float y, PerfGraph* fps);
+
+MULLE_UI_PERF_GLOBAL
 float getGraphAverage(PerfGraph* fps);
 
 #define GPU_QUERY_COUNT 5
@@ -37,8 +44,13 @@ struct GPUtimer {
 };
 typedef struct GPUtimer GPUtimer;
 
+MULLE_UI_PERF_GLOBAL
 void initGPUTimer(GPUtimer* timer);
+
+MULLE_UI_PERF_GLOBAL
 void startGPUTimer(GPUtimer* timer);
+
+MULLE_UI_PERF_GLOBAL
 int stopGPUTimer(GPUtimer* timer, float* times, int maxTimes);
 
 #ifdef __cplusplus
