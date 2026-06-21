@@ -1,6 +1,6 @@
-#include "nanoperf.h"
+#import "nanoperf.h"
 
-#include "include-private.h"
+#import "import-private.h"
 
 #include <stdio.h>
 #include <string.h>

@@ -27,194 +27,105 @@ else()
 endif()
 
 #
-# Generated from sourcetree: 6AD33885-1CCB-4D6F-9DAD-8B106D05970D;MulleUIWidgetsBase;no-singlephase;
-# Disable with : `mulle-sourcetree mark MulleUIWidgetsBase no-link`
-# Disable for this platform: `mulle-sourcetree mark MulleUIWidgetsBase no-cmake-platform-${MULLE_UNAME}`
-# Disable for a sdk: `mulle-sourcetree mark MulleUIWidgetsBase no-cmake-sdk-<name>`
+# Generated from sourcetree: 1D2690C4-545B-409A-95AE-B89B719E72FA;MulleUICore;no-singlephase;
+# Disable with : `mulle-sourcetree mark MulleUICore no-link`
+# Disable for this platform: `mulle-sourcetree mark MulleUICore no-cmake-platform-${MULLE_UNAME}`
+# Disable for a sdk: `mulle-sourcetree mark MulleUICore no-cmake-sdk-<name>`
 #
 if( COLLECT_ALL_LOAD_DEPENDENCY_LIBRARIES_AS_NAMES)
-   list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES "MulleUIWidgetsBase")
+   list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES "MulleUICore")
 else()
-   if( NOT MULLE_UI_WIDGETS_BASE_LIBRARY)
-      find_library( MULLE_UI_WIDGETS_BASE_LIBRARY NAMES
-         ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleUIWidgetsBase${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-         ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleUIWidgetsBase${MULLE_PREFERRED_LIBRARY_SUFFIX}
-         ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleUIWidgetsBase${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-         ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleUIWidgetsBase${MULLE_FALLBACK_LIBRARY_SUFFIX}
-         MulleUIWidgetsBase
+   if( NOT MULLE_UI_CORE_LIBRARY)
+      find_library( MULLE_UI_CORE_LIBRARY NAMES
+         ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleUICore${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
+         ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleUICore${MULLE_PREFERRED_LIBRARY_SUFFIX}
+         ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleUICore${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
+         ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleUICore${MULLE_FALLBACK_LIBRARY_SUFFIX}
+         MulleUICore
          NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
       )
-      if( NOT MULLE_UI_WIDGETS_BASE_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBARIES)
-         find_library( MULLE_UI_WIDGETS_BASE_LIBRARY NAMES
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleUIWidgetsBase${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleUIWidgetsBase${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleUIWidgetsBase${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleUIWidgetsBase${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            MulleUIWidgetsBase
+      if( NOT MULLE_UI_CORE_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBARIES)
+         find_library( MULLE_UI_CORE_LIBRARY NAMES
+            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleUICore${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
+            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleUICore${MULLE_PREFERRED_LIBRARY_SUFFIX}
+            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleUICore${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
+            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleUICore${MULLE_FALLBACK_LIBRARY_SUFFIX}
+            MulleUICore
          )
       endif()
-      message( STATUS "MULLE_UI_WIDGETS_BASE_LIBRARY is ${MULLE_UI_WIDGETS_BASE_LIBRARY}")
+      message( STATUS "MULLE_UI_CORE_LIBRARY is ${MULLE_UI_CORE_LIBRARY}")
       #
       # The order looks ascending, but due to the way this file is read
       # it ends up being descending, which is what we need.
       #
-      if( MULLE_UI_WIDGETS_BASE_LIBRARY)
+      if( MULLE_UI_CORE_LIBRARY)
          #
-         # Add MULLE_UI_WIDGETS_BASE_LIBRARY to ALL_LOAD_DEPENDENCY_LIBRARIES list.
-         # Disable with: `mulle-sourcetree mark MulleUIWidgetsBase no-cmake-add`
+         # Add MULLE_UI_CORE_LIBRARY to ALL_LOAD_DEPENDENCY_LIBRARIES list.
+         # Disable with: `mulle-sourcetree mark MulleUICore no-cmake-add`
          #
-         list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE_UI_WIDGETS_BASE_LIBRARY})
+         list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE_UI_CORE_LIBRARY})
          #
          # Inherit information from dependency.
          # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
-         # Disable with: `mulle-sourcetree mark MulleUIWidgetsBase no-cmake-inherit`
+         # Disable with: `mulle-sourcetree mark MulleUICore no-cmake-inherit`
          #
          # temporarily expand CMAKE_MODULE_PATH
-         get_filename_component( _TMP_MULLE_UI_WIDGETS_BASE_ROOT "${MULLE_UI_WIDGETS_BASE_LIBRARY}" DIRECTORY)
-         get_filename_component( _TMP_MULLE_UI_WIDGETS_BASE_ROOT "${_TMP_MULLE_UI_WIDGETS_BASE_ROOT}" DIRECTORY)
+         get_filename_component( _TMP_MULLE_UI_CORE_ROOT "${MULLE_UI_CORE_LIBRARY}" DIRECTORY)
+         get_filename_component( _TMP_MULLE_UI_CORE_ROOT "${_TMP_MULLE_UI_CORE_ROOT}" DIRECTORY)
          #
          #
          # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
-         # Disable with: `mulle-sourcetree mark MulleUIWidgetsBase no-cmake-dependency`
+         # Disable with: `mulle-sourcetree mark MulleUICore no-cmake-dependency`
          #
-         foreach( _TMP_MULLE_UI_WIDGETS_BASE_NAME "MulleUIWidgetsBase")
-            set( _TMP_MULLE_UI_WIDGETS_BASE_DIR "${_TMP_MULLE_UI_WIDGETS_BASE_ROOT}/include/${_TMP_MULLE_UI_WIDGETS_BASE_NAME}/cmake")
+         foreach( _TMP_MULLE_UI_CORE_NAME "MulleUICore")
+            set( _TMP_MULLE_UI_CORE_DIR "${_TMP_MULLE_UI_CORE_ROOT}/include/${_TMP_MULLE_UI_CORE_NAME}/cmake")
             # use explicit path to avoid "surprises"
-            if( IS_DIRECTORY "${_TMP_MULLE_UI_WIDGETS_BASE_DIR}")
-               list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE_UI_WIDGETS_BASE_DIR}")
+            if( IS_DIRECTORY "${_TMP_MULLE_UI_CORE_DIR}")
+               list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE_UI_CORE_DIR}")
+               # we only want top level INHERIT_OBJC_DEPS, so disable them
+               if( NOT NO_INHERIT_OBJC_DEPS)
+                  set( NO_INHERIT_OBJC_DEPS OFF)
+               endif()
+               list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
+               set( NO_INHERIT_OBJC_DEPS ON)
                #
-               include( "${_TMP_MULLE_UI_WIDGETS_BASE_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
+               include( "${_TMP_MULLE_UI_CORE_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
                #
-               list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE_UI_WIDGETS_BASE_DIR}")
+               list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
+               list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
+               list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE_UI_CORE_DIR}")
                #
-               unset( MULLE_UI_WIDGETS_BASE_DEFINITIONS)
-               unset( MULLE_UI_WIDGETS_BASE_RENDEZVOUS_GLOBALS)
-               include( "${_TMP_MULLE_UI_WIDGETS_BASE_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND INHERITED_DEFINITIONS ${MULLE_UI_WIDGETS_BASE_DEFINITIONS})
-               include( "${_TMP_MULLE_UI_WIDGETS_BASE_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND RENDEZVOUS_GLOBALS ${MULLE_UI_WIDGETS_BASE_RENDEZVOUS_GLOBALS})
+               unset( MULLE_UI_CORE_DEFINITIONS)
+               unset( MULLE_UI_CORE_RENDEZVOUS_GLOBALS)
+               include( "${_TMP_MULLE_UI_CORE_DIR}/Definitions.cmake" OPTIONAL)
+               list( APPEND INHERITED_DEFINITIONS ${MULLE_UI_CORE_DEFINITIONS})
+               include( "${_TMP_MULLE_UI_CORE_DIR}/Definitions.cmake" OPTIONAL)
+               list( APPEND RENDEZVOUS_GLOBALS ${MULLE_UI_CORE_RENDEZVOUS_GLOBALS})
                break()
             else()
-               message( STATUS "${_TMP_MULLE_UI_WIDGETS_BASE_DIR} not found")
+               message( STATUS "${_TMP_MULLE_UI_CORE_DIR} not found")
             endif()
          endforeach()
          #
          # Search for "MulleObjCDeps+<name>.h" in include directory.
-         # Disable with: `mulle-sourcetree mark MulleUIWidgetsBase no-cmake-loader`
+         # Disable with: `mulle-sourcetree mark MulleUICore no-cmake-loader`
          #
          if( NOT NO_INHERIT_OBJC_DEPS)
-            foreach( _TMP_MULLE_UI_WIDGETS_BASE_NAME "MulleUIWidgetsBase")
-               set( _TMP_MULLE_UI_WIDGETS_BASE_FILE "${_TMP_MULLE_UI_WIDGETS_BASE_ROOT}/include/${_TMP_MULLE_UI_WIDGETS_BASE_NAME}/MulleObjCDeps+${_TMP_MULLE_UI_WIDGETS_BASE_NAME}.h")
-               if( EXISTS "${_TMP_MULLE_UI_WIDGETS_BASE_FILE}")
-                  list( APPEND INHERITED_OBJC_DEPS ${_TMP_MULLE_UI_WIDGETS_BASE_FILE})
+            foreach( _TMP_MULLE_UI_CORE_NAME "MulleUICore")
+               set( _TMP_MULLE_UI_CORE_FILE "${_TMP_MULLE_UI_CORE_ROOT}/include/${_TMP_MULLE_UI_CORE_NAME}/MulleObjCDeps+${_TMP_MULLE_UI_CORE_NAME}.h")
+               if( EXISTS "${_TMP_MULLE_UI_CORE_FILE}")
+                  list( APPEND INHERITED_OBJC_DEPS ${_TMP_MULLE_UI_CORE_FILE})
                   break()
                endif()
             endforeach()
          endif()
       else()
-         # Disable with: `mulle-sourcetree mark MulleUIWidgetsBase no-require-link`
-         message( SEND_ERROR "MULLE_UI_WIDGETS_BASE_LIBRARY was not found in ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleUIWidgetsBase${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_PREFERRED_LIBRARY_PREFIX}MulleUIWidgetsBase${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}MulleUIWidgetsBase${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}MulleUIWidgetsBase${MULLE_FALLBACK_LIBRARY_SUFFIX}
-MulleUIWidgetsBase")
-      endif()
-   endif()
-endif()
-
-
-#
-# Generated from sourcetree: 3BD82EE0-9EC4-4EC7-A4DD-80A5AE1776A7;MulleCGNanoVG;no-singlephase;
-# Disable with : `mulle-sourcetree mark MulleCGNanoVG no-link`
-# Disable for this platform: `mulle-sourcetree mark MulleCGNanoVG no-cmake-platform-${MULLE_UNAME}`
-# Disable for a sdk: `mulle-sourcetree mark MulleCGNanoVG no-cmake-sdk-<name>`
-#
-if( COLLECT_ALL_LOAD_DEPENDENCY_LIBRARIES_AS_NAMES)
-   list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES "MulleCGNanoVG")
-else()
-   if( NOT MULLE_CG_NANO_VG_LIBRARY)
-      find_library( MULLE_CG_NANO_VG_LIBRARY NAMES
-         ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleCGNanoVG${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-         ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleCGNanoVG${MULLE_PREFERRED_LIBRARY_SUFFIX}
-         ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleCGNanoVG${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-         ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleCGNanoVG${MULLE_FALLBACK_LIBRARY_SUFFIX}
-         MulleCGNanoVG
-         NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
-      )
-      if( NOT MULLE_CG_NANO_VG_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBARIES)
-         find_library( MULLE_CG_NANO_VG_LIBRARY NAMES
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleCGNanoVG${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleCGNanoVG${MULLE_PREFERRED_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleCGNanoVG${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleCGNanoVG${MULLE_FALLBACK_LIBRARY_SUFFIX}
-            MulleCGNanoVG
-         )
-      endif()
-      message( STATUS "MULLE_CG_NANO_VG_LIBRARY is ${MULLE_CG_NANO_VG_LIBRARY}")
-      #
-      # The order looks ascending, but due to the way this file is read
-      # it ends up being descending, which is what we need.
-      #
-      if( MULLE_CG_NANO_VG_LIBRARY)
-         #
-         # Add MULLE_CG_NANO_VG_LIBRARY to ALL_LOAD_DEPENDENCY_LIBRARIES list.
-         # Disable with: `mulle-sourcetree mark MulleCGNanoVG no-cmake-add`
-         #
-         list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE_CG_NANO_VG_LIBRARY})
-         #
-         # Inherit information from dependency.
-         # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
-         # Disable with: `mulle-sourcetree mark MulleCGNanoVG no-cmake-inherit`
-         #
-         # temporarily expand CMAKE_MODULE_PATH
-         get_filename_component( _TMP_MULLE_CG_NANO_VG_ROOT "${MULLE_CG_NANO_VG_LIBRARY}" DIRECTORY)
-         get_filename_component( _TMP_MULLE_CG_NANO_VG_ROOT "${_TMP_MULLE_CG_NANO_VG_ROOT}" DIRECTORY)
-         #
-         #
-         # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
-         # Disable with: `mulle-sourcetree mark MulleCGNanoVG no-cmake-dependency`
-         #
-         foreach( _TMP_MULLE_CG_NANO_VG_NAME "MulleCGNanoVG")
-            set( _TMP_MULLE_CG_NANO_VG_DIR "${_TMP_MULLE_CG_NANO_VG_ROOT}/include/${_TMP_MULLE_CG_NANO_VG_NAME}/cmake")
-            # use explicit path to avoid "surprises"
-            if( IS_DIRECTORY "${_TMP_MULLE_CG_NANO_VG_DIR}")
-               list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE_CG_NANO_VG_DIR}")
-               #
-               include( "${_TMP_MULLE_CG_NANO_VG_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
-               #
-               list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE_CG_NANO_VG_DIR}")
-               #
-               unset( MULLE_CG_NANO_VG_DEFINITIONS)
-               unset( MULLE_CG_NANO_VG_RENDEZVOUS_GLOBALS)
-               include( "${_TMP_MULLE_CG_NANO_VG_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND INHERITED_DEFINITIONS ${MULLE_CG_NANO_VG_DEFINITIONS})
-               include( "${_TMP_MULLE_CG_NANO_VG_DIR}/Definitions.cmake" OPTIONAL)
-               list( APPEND RENDEZVOUS_GLOBALS ${MULLE_CG_NANO_VG_RENDEZVOUS_GLOBALS})
-               break()
-            else()
-               message( STATUS "${_TMP_MULLE_CG_NANO_VG_DIR} not found")
-            endif()
-         endforeach()
-         #
-         # Search for "MulleObjCDeps+<name>.h" in include directory.
-         # Disable with: `mulle-sourcetree mark MulleCGNanoVG no-cmake-loader`
-         #
-         if( NOT NO_INHERIT_OBJC_DEPS)
-            foreach( _TMP_MULLE_CG_NANO_VG_NAME "MulleCGNanoVG")
-               set( _TMP_MULLE_CG_NANO_VG_FILE "${_TMP_MULLE_CG_NANO_VG_ROOT}/include/${_TMP_MULLE_CG_NANO_VG_NAME}/MulleObjCDeps+${_TMP_MULLE_CG_NANO_VG_NAME}.h")
-               if( EXISTS "${_TMP_MULLE_CG_NANO_VG_FILE}")
-                  list( APPEND INHERITED_OBJC_DEPS ${_TMP_MULLE_CG_NANO_VG_FILE})
-                  break()
-               endif()
-            endforeach()
-         endif()
-      else()
-         # Disable with: `mulle-sourcetree mark MulleCGNanoVG no-require-link`
-         message( SEND_ERROR "MULLE_CG_NANO_VG_LIBRARY was not found in ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleCGNanoVG${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_PREFERRED_LIBRARY_PREFIX}MulleCGNanoVG${MULLE_PREFERRED_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}MulleCGNanoVG${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
-${MULLE_FALLBACK_LIBRARY_PREFIX}MulleCGNanoVG${MULLE_FALLBACK_LIBRARY_SUFFIX}
-MulleCGNanoVG")
+         # Disable with: `mulle-sourcetree mark MulleUICore no-require-link`
+         message( SEND_ERROR "MULLE_UI_CORE_LIBRARY was not found in ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleUICore${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
+${MULLE_PREFERRED_LIBRARY_PREFIX}MulleUICore${MULLE_PREFERRED_LIBRARY_SUFFIX}
+${MULLE_FALLBACK_LIBRARY_PREFIX}MulleUICore${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
+${MULLE_FALLBACK_LIBRARY_PREFIX}MulleUICore${MULLE_FALLBACK_LIBRARY_SUFFIX}
+MulleUICore")
       endif()
    endif()
 endif()
