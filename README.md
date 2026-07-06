@@ -2,51 +2,91 @@
 
 #### 📈 Performance Graph for MulleUICore
 
+
+# MulleUIPerf
+
+#### 📈 Performance Graph for MulleUICore
+
 This is a wrapper of **nanoperf** in a convenient Objective-C class. You
 instatiate it and make it the -frameDelegate of the UIWindow of your choice.
+
+
+
+
+
+| Release Version                                       | Release Notes  | AI Documentation
+|-------------------------------------------------------|----------------|---------------
+| ![Mulle kybernetiK tag](https://img.shields.io/github/tag/MulleUI/MulleUIPerf.svg) [![Build Status](https://github.com/MulleUI/MulleUIPerf/workflows/CI/badge.svg)](//github.com/MulleUI/MulleUIPerf/actions) | [RELEASENOTES](RELEASENOTES.md) | [DeepWiki for MulleUIPerf](https://deepwiki.com/MulleUI/MulleUIPerf)
+
+
+
+
+
+
+### You are here
+
+![Overview](overview.dot.svg)
+
+
+
 
 
 ## Add
 
 Use [mulle-sde](//github.com/mulle-sde) to add MulleUIPerf to your project:
 
-``` console
-mulle-sde dependency add --c --github MulleUI MulleUIPerf
+``` sh
+mulle-sde add github:MulleUI/MulleUIPerf
 ```
+
+To only add the sources of MulleUIPerf with dependency
+sources use [clib](https://github.com/clibs/clib):
+
+
+``` sh
+clib install --out src/MulleUI MulleUI/MulleUIPerf
+```
+
+Add `-isystem src/MulleUI` to your `CFLAGS` and compile all the sources that were downloaded with your project.
+
 
 ## Install
 
-### mulle-sde
+Use [mulle-sde](//github.com/mulle-sde) to build and install MulleUIPerf and all dependencies:
 
-Use [mulle-sde](//github.com/mulle-sde) to build and install MulleUIPerf
-and all its dependencies:
-
-```
+``` sh
 mulle-sde install --prefix /usr/local \
    https://github.com/MulleUI/MulleUIPerf/archive/latest.tar.gz
 ```
 
-### Manual Installation
-
+### Legacy Installation
 
 Install the requirements:
 
-Requirements                                      | Description
---------------------------------------------------|-----------------------
-[some-requirement](//github.com/some/requirement) | Some requirement
+| Requirements                                 | Description
+|----------------------------------------------|-----------------------
+| [MulleUICore](https://github.com/MulleUI/MulleUICore)             | 🌀 UI for mulle-objc - Desktop and Mobile
+| [mulle-objc-list](https://github.com/mulle-objc/mulle-objc-list)             | 📒 Lists mulle-objc runtime information contained in executables.
 
-Install into `/usr/local`:
+Download the latest [tar](https://github.com/MulleUI/MulleUIPerf/archive/refs/tags/latest.tar.gz) or [zip](https://github.com/MulleUI/MulleUIPerf/archive/refs/tags/latest.zip) archive and unpack it.
+
+Install **MulleUIPerf** into `/usr/local` with [cmake](https://cmake.org):
 
 ``` sh
-cmake -B build \
-      -DCMAKE_INSTALL_PREFIX=/usr/local \
-      -DCMAKE_PREFIX_PATH=/usr/local \
+PREFIX_DIR="/usr/local"
+cmake -B build                               \
+      -DMULLE_SDK_PATH="${PREFIX_DIR}"       \
+      -DCMAKE_INSTALL_PREFIX="${PREFIX_DIR}" \
+      -DCMAKE_PREFIX_PATH="${PREFIX_DIR}"    \
       -DCMAKE_BUILD_TYPE=Release &&
 cmake --build build --config Release &&
 cmake --install build --config Release
 ```
 
-### Steal
 
-Read [STEAL.md](//github.com/mulle-c11/dox/STEAL.md) on how to steal the
-source code and incorporate it in your own projects.
+## Author
+
+[Nat!](https://mulle-kybernetik.com/weblog) for Mulle kybernetiK  
+
+
+
