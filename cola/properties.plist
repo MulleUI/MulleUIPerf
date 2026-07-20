@@ -1,0 +1,33 @@
+{
+   project =
+   {
+      description="📈 Performance Graph for MulleUICore";
+      domain="github";
+      language="c";
+      dialect="objc";
+      name="MulleUIPerf";
+      user="MulleUI";
+      repo="MulleUIPerf";
+      homepage="https://github.com/MulleUI/MulleUIPerf";
+      license="UNLICENSED";
+   };
+   dependencies =
+   (
+      {
+         description="🌀 UI for mulle-objc - Desktop and Mobile";
+         domain="github";
+         name="MulleUICore";
+         repo="MulleUICore";
+         url="https://github.com/MulleUI/MulleUICore";
+         user="MulleUI";
+      },
+      {
+         description="📒 Lists mulle-objc runtime information contained in executables.";
+         domain="github";
+         name="mulle-objc-list";
+         repo="mulle-objc-list";
+         url="https://github.com/mulle-objc/mulle-objc-list";
+         user="mulle-objc";
+      }
+   );
+}
