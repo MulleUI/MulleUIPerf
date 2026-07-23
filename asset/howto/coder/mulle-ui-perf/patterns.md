@@ -54,6 +54,19 @@ The local renderer in `src/nanoperf.m` hardcodes the panel size to `200x35`, so 
 
 That previous-frame display is deliberate in `src/MulleUIPerf.m`; it avoids rendering the overlay while simultaneously measuring the same overlay draw.
 
+## Guard the overlay with `MULLE_UI_PERF`
+
+- Importing `src/MulleUIPerf.h` defines the preprocessor symbol `MULLE_UI_PERF`.
+- Use that define in consumer code to conditionally compile the overlay setup:
+
+```objc
+#ifdef MULLE_UI_PERF
+   [window setFrameDelegate:[[[MulleUIPerf alloc] init] autorelease]];
+#endif
+```
+
+- The library itself also uses compile-time gates (`HAVE_MEM_GRAPH`, `MULLE_UIPERF_NO_OPENGL`) internally; do not reuse those names in consumer code.
+
 ## Keep public exports on the generated wrappers
 
 - Public Objective-C headers import `src/generic/import.h`.

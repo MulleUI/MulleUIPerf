@@ -1,3 +1,5 @@
+#define MULLE_UI_PERF_VERSION  ((0 << 20) | (0 << 8) | 1)
+
 //
 // Copyright (c) 2021 Nat!, Mulle kybernetiK
 //

@@ -33,6 +33,12 @@ Do not "fix" this unless you also want to measure the overlay's own draw cost.
 
 If you change averaging semantics, update both the graph labels and any docs that describe the numbers.
 
+## `_cpuTime` starts at -1.0 to suppress the first frame measurement
+
+- `init` in `src/MulleUIPerf.m:39` sets `_cpuTime = -1.0`.
+- `setupTimers` at line 53 checks that sentinel: on the first call it resets `_cpuTime` to 0.0, fires `initGPUTimer`, and captures the initial frame timestamp.
+- Stop treating `_cpuTime` as a valid measurement until after the second frame callback.
+
 ## The local renderer is `CGContext`-based
 
 - `renderGraph` takes `CGContext *`, not `NVGcontext *`.
