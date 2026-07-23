@@ -6,9 +6,10 @@ Use this topic when you touch the library's two public coding surfaces: the Obje
 ## Understand first
 
 ```bash
+mulle-sde api cat MulleUIPerf
+mulle-sde api cat PerfGraph
+mulle-sde api cat GPUtimer
 mulle-sde api apropos UIWindowFrameDelegate
-mulle-sde api apropos CGContext
-mulle-sde code search MulleUIPerf
 mulle-sde code search "initGraph("
 ```
 
@@ -24,7 +25,7 @@ mulle-sde code search "initGraph("
 - `src/generic/import.h`
 - `src/generic/include.h`
 
-There are no repo-local `demo/` or `test/` fixtures here, so the concrete rules come from the public headers, `asset/dox/TOC.md`, and the two implementations.
+There are no repo-local `demo/` or `test/` fixtures, so concrete rules come from `src/MulleUIPerf.h`, `src/MulleUIPerf.m`, `src/nanoperf.h`, `src/nanoperf.m`, and `asset/dox/TOC.md`.
 
 ## Main local surfaces
 
