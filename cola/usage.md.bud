@@ -1,0 +1,26 @@
+## Usage
+
+Instantiate `MulleUIPerf` and install it as the window's frame delegate to
+overlay a live FPS / CPU / GPU graph:
+
+``` objc
+#import <MulleUIPerf/MulleUIPerf.h>
+
+int  main( void)
+{
+   UIApplication  *app;
+   UIWindow       *window;
+   MulleUIPerf    *perf;
+
+   app    = [UIApplication sharedInstance];
+   window = [UIWindow windowWithFrame:CGRectMake( 0.0, 0.0, 640.0, 480.0)
+                      titleUTF8String:"Perf"
+                            styleMask:UIWindowStyleMaskDefault];
+
+   perf = [MulleUIPerf instance];
+   [window setFrameDelegate:perf];
+
+   [app addWindow:window];
+   return( [app runApp]);
+}
+```

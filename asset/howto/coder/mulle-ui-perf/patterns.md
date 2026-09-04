@@ -10,7 +10,7 @@
 ```objc
 MulleUIPerf   *perf;
 
-perf = [[[MulleUIPerf alloc] init] autorelease];
+perf = [MulleUIPerf instance];
 [window setFrameDelegate:perf];
 ```
 
@@ -25,7 +25,7 @@ perf = [[[MulleUIPerf alloc] init] autorelease];
 ```objc
 MulleUIPerf   *perf;
 
-perf = [[[MulleUIPerf alloc] init] autorelease];
+perf = [MulleUIPerf instance];
 [perf setMemoryGraphEnabled:NO];
 [window setFrameDelegate:perf];
 ```
@@ -61,7 +61,7 @@ That previous-frame display is deliberate in `src/MulleUIPerf.m`; it avoids rend
 
 ```objc
 #ifdef MULLE_UI_PERF
-   [window setFrameDelegate:[[[MulleUIPerf alloc] init] autorelease]];
+   [window setFrameDelegate:[MulleUIPerf instance]];
 #endif
 ```
 

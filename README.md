@@ -1,16 +1,13 @@
 # MulleUIPerf
 
-#### 📈 Performance Graph for MulleUICore
-
-
-# MulleUIPerf
+Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
 
 #### 📈 Performance Graph for MulleUICore
 
-This is a wrapper of **nanoperf** in a convenient Objective-C class. You
-instatiate it and make it the -frameDelegate of the UIWindow of your choice.
-
-
+The class `MulleUIPerf` (which shares its name with the library) wraps the
+embedded **nanoperf** graph renderer in a convenient Objective-C class.
+Instantiate it and make it the `-frameDelegate` of the `UIWindow` of your
+choice to overlay a live FPS / CPU / GPU graph.
 
 
 
@@ -21,6 +18,39 @@ instatiate it and make it the -frameDelegate of the UIWindow of your choice.
 
 
 
+## Documentation & Guides
+
+* [API Summary](asset/dox/api/toc)
+* [Coder Guide](asset/howto/coder/mulle-ui-perf)
+* [Debugger Guide](asset/howto/debugger/mulle-ui-perf)
+* [Verifier Guide](asset/howto/verifier/mulle-ui-perf)
+
+## Usage
+
+Instantiate `MulleUIPerf` and install it as the window's frame delegate to
+overlay a live FPS / CPU / GPU graph:
+
+``` objc
+#import <MulleUIPerf/MulleUIPerf.h>
+
+int  main( void)
+{
+   UIApplication  *app;
+   UIWindow       *window;
+   MulleUIPerf    *perf;
+
+   app    = [UIApplication sharedInstance];
+   window = [UIWindow windowWithFrame:CGRectMake( 0.0, 0.0, 640.0, 480.0)
+                      titleUTF8String:"Perf"
+                            styleMask:UIWindowStyleMaskDefault];
+
+   perf = [MulleUIPerf instance];
+   [window setFrameDelegate:perf];
+
+   [app addWindow:window];
+   return( [app runApp]);
+}
+```
 
 
 ### You are here
