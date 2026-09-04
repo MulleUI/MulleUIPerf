@@ -1,9 +1,4 @@
-
-# MulleUIPerf
-
-#### 📈 Performance Graph for MulleUICore
-
-This is a wrapper of **nanoperf** in a convenient Objective-C class. You
-instatiate it and make it the -frameDelegate of the UIWindow of your choice.
-
-
+The class `MulleUIPerf` (which shares its name with the library) wraps the
+embedded **nanoperf** graph renderer in a convenient Objective-C class.
+Instantiate it and make it the `-frameDelegate` of the `UIWindow` of your
+choice to overlay a live FPS / CPU / GPU graph.

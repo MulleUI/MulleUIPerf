@@ -12,7 +12,7 @@ There are no repo-local demos or tests here, so the reliable debugger patterns c
 ```objc
 MulleUIPerf   *perf;
 
-perf = [[[MulleUIPerf alloc] init] autorelease];
+perf = [MulleUIPerf instance];
 [window setFrameDelegate:perf];
 ```
 
@@ -35,7 +35,7 @@ If numbers seem one frame late, that is the local design, not a callback orderin
 ```objc
 MulleUIPerf   *perf;
 
-perf = [[[MulleUIPerf alloc] init] autorelease];
+perf = [MulleUIPerf instance];
 [perf setMemoryGraphEnabled:NO];
 [window setFrameDelegate:perf];
 ```

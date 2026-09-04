@@ -58,5 +58,6 @@ src/MulleObjCDeps+MulleUIPerf.h
 src/MulleUIPerf.h
 src/nanoperf.h
 src/reflect/_MulleUIPerf-include-public.h
+src/reflect/_MulleUIPerf-versioncheck.h
 )
 
