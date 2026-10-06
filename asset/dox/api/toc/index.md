@@ -48,11 +48,11 @@ non-intrusive layer.
 ### 3.1. `MulleUIPerf.h`
 
 ```c
-#define MULLE_UI_PERF_VERSION  ((0UL << 20) | (0 << 8) | 2)
+#define MULLE_UI_PERF_VERSION  ((0UL << 20) | (0 << 8) | 3)
 ```
 
 - **MULLE_UI_PERF_VERSION** — Library version encoded as
-  `(major<<20 | minor<<8 | patch)`. Current: 0.0.2.
+  `(major<<20 | minor<<8 | patch)`. Current: 0.0.3.
 
 ```c
 #define MULLE_UI_PERF

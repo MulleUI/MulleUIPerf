@@ -1,3 +1,9 @@
+### 0.0.3
+
+
+* Prevent the release fallback from pulling in a sibling install (host or other configuration) that duplicates headers or escapes the target architecture
+* Include, library, and framework fallback paths are now appended only when the primary SDK path does not already provide them
+
 ### 0.0.2
 
 
