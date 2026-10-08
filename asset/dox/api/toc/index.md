@@ -15,7 +15,7 @@ rendering pipeline during development.
 The library is designed to be minimally invasive — instantiate `MulleUIPerf`
 and assign it as the `-frameDelegate` of your window. It is part of the
 **MulleUI** ecosystem and depends on **MulleUICore** for UI components and
-**mulle-objc-list** for Objective-C support.
+**mulle-objc-tools** for Objective-C support.
 
 ## 2. Key Concepts & Design Philosophy
 
@@ -463,7 +463,7 @@ Direct `mulle-sde` library dependencies (from `.mulle/etc/sourcetree/config`):
 
 - **MulleUICore** — Provides UI framework: `UIWindow`, `UIWindowFrameDelegate`
   protocol, `CGContext`, and `CGFrameInfo` structures.
-- **mulle-objc-list** — Objective-C runtime support (marked
+- **mulle-objc-tools** — Objective-C tooling (marked
   `no-all-load,no-bequeath,no-cmake-inherit,no-header,no-link,no-singlephase`;
   builds the loader category only, no headers linked into consumer code).
 
