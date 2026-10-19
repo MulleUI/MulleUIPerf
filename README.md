@@ -1,7 +1,5 @@
 # MulleUIPerf
 
-Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
-
 #### Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
 
 The class `MulleUIPerf` (which shares its name with the library) wraps the
@@ -63,22 +61,55 @@ int  main( void)
 
 ## Add
 
-Use [mulle-sde](//github.com/mulle-sde) to add MulleUIPerf to your project:
+
+
+
+
+### Add MulleUIPerf as a cmake subproject
+
+In your code include its header:
+
+``` c
+#include <MulleUIPerf/MulleUIPerf.h>
+```
+
+Add MulleUIPerf and its dependencies to your `CMakeLists.txt` with
+[FetchContent](https://cmake.org/cmake/help/latest/module/FetchContent.html):
+
+``` cmake
+include( FetchContent)
+
+include_directories( SYSTEM "${CMAKE_BINARY_DIR}/include")
+
+set( MULLEUICORE_TAG "master" CACHE STRING "branch or tag to fetch MulleUICore from")
+
+FetchContent_Declare( MULLEUICORE
+   GIT_REPOSITORY https://github.com/MulleUI/MulleUICore.git
+   GIT_TAG        "${MULLEUICORE_TAG}")
+FetchContent_MakeAvailable( MULLEUICORE)
+
+set( MULLE__OBJC__TOOLS_TAG "master" CACHE STRING "branch or tag to fetch mulle-objc-tools from")
+
+FetchContent_Declare( MULLE__OBJC__TOOLS
+   GIT_REPOSITORY https://github.com/mulle-objc/mulle-objc-tools.git
+   GIT_TAG        "${MULLE__OBJC__TOOLS_TAG}")
+FetchContent_MakeAvailable( MULLE__OBJC__TOOLS)
+
+set( MULLEUIPERF_TAG "master" CACHE STRING "branch or tag to fetch MulleUIPerf from")
+
+FetchContent_Declare( MULLEUIPERF
+   GIT_REPOSITORY https://github.com/MulleUI/MulleUIPerf.git
+   GIT_TAG        "${MULLEUIPERF_TAG}")
+FetchContent_MakeAvailable( MULLEUIPERF)
+
+target_link_libraries( ${PROJECT_NAME} PUBLIC MulleUIPerf)
+```
+
+Or add to your mulle-sde project with:
 
 ``` sh
 mulle-sde add github:MulleUI/MulleUIPerf
 ```
-
-To only add the sources of MulleUIPerf with dependency
-sources use [clib](https://github.com/clibs/clib):
-
-
-``` sh
-clib install --out src/MulleUI MulleUI/MulleUIPerf
-```
-
-Add `-isystem src/MulleUI` to your `CFLAGS` and compile all the sources that were downloaded with your project.
-
 
 ## Install
 
