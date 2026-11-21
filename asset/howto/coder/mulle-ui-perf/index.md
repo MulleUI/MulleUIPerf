@@ -16,7 +16,7 @@ mulle-sde code search "initGraph("
 ## Local references
 
 - `README.md`
-- `asset/dox/TOC.md`
+- `asset/dox/api/toc/index.md`
 - `src/MulleUIPerf.h`
 - `src/MulleUIPerf.m`
 - `src/nanoperf.h`
@@ -25,7 +25,7 @@ mulle-sde code search "initGraph("
 - `src/generic/import.h`
 - `src/generic/include.h`
 
-There are no repo-local `demo/` or `test/` fixtures, so concrete rules come from `src/MulleUIPerf.h`, `src/MulleUIPerf.m`, `src/nanoperf.h`, `src/nanoperf.m`, and `asset/dox/TOC.md`.
+There are no repo-local `demo/` or `test/` fixtures, so concrete rules come from `src/MulleUIPerf.h`, `src/MulleUIPerf.m`, `src/nanoperf.h`, `src/nanoperf.m`, and `asset/dox/api/toc/index.md`.
 
 ## Main local surfaces
 

@@ -16,7 +16,7 @@ mulle-sde code search GPUtimer
 ## Local references
 
 - `README.md`
-- `asset/dox/TOC.md`
+- `asset/dox/api/toc/index.md`
 - `src/MulleUIPerf.h`
 - `src/MulleUIPerf.m`
 - `src/nanoperf.h`
@@ -26,7 +26,7 @@ mulle-sde code search GPUtimer
 - `src/generic/import.h`
 - `src/generic/include.h`
 
-There are no repo-local `demo/` or `test/` fixtures here, so debugger guidance comes from the public headers, `asset/dox/TOC.md`, and the two implementations.
+There are no repo-local `demo/` or `test/` fixtures here, so debugger guidance comes from the public headers, `asset/dox/api/toc/index.md`, and the two implementations.
 
 ## Main local surfaces
 
