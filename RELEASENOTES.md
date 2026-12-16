@@ -1,3 +1,26 @@
+### 0.0.4
+
+
+
+
+
+
+
+
+* README now shows how to add MulleUIPerf as a cmake subproject with FetchContent
+* lists the full dependency tree and `target_link_libraries` usage
+* retains mulle-sde add instructions
+
+
+
+* Replace the FetchContent/cmake subproject instructions with `mulle-sde add` and `clib install` usage
+* Add the MulleUI project tagline to the top of the README
+* Point mulle-sde links to the project site
+
+
+* howto topics now point to the relocated `asset/dox/api/toc/index.md`
+* add `BRAIN.md` manifest and `TOC.md` table of contents for the MulleUIPerf howto corpus
+
 ### 0.0.3
 
 
